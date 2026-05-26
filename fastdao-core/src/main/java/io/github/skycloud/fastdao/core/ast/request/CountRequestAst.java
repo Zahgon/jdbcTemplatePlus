@@ -1,7 +1,6 @@
 /**
  * @(#)CountRequestAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -13,15 +12,13 @@ import io.github.skycloud.fastdao.core.ast.visitor.Visitor;
 import io.github.skycloud.fastdao.core.exceptions.IllegalConditionException;
 import io.github.skycloud.fastdao.core.models.Column;
 import lombok.Getter;
-
 import java.util.function.Function;
 
 /**
  * @author yuntian
  */
 @Getter
-public
-class CountRequestAst implements CountRequest, SqlAst {
+public class CountRequestAst implements CountRequest, SqlAst {
 
     private boolean distinct;
 
@@ -33,47 +30,42 @@ class CountRequestAst implements CountRequest, SqlAst {
 
     @Override
     public CountRequest setCountField(String field) {
-        this.countField = field;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CountRequest setCountField(Column field) {
-        this.countField = field.getName();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CountRequest distinct() {
-        distinct = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CountRequest setCondition(Condition condition) {
-        this.condition = condition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Request> T onSyntaxError(Function<IllegalConditionException, ?> action) {
-        this.onSyntaxError = action;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<IllegalConditionException, ?> getOnSyntaxError() {
-        return onSyntaxError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Request> T notReuse() {
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReuse() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +73,7 @@ class CountRequestAst implements CountRequest, SqlAst {
      */
     @Override
     public void accept(Visitor visitor) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,18 +81,6 @@ class CountRequestAst implements CountRequest, SqlAst {
      */
     @Override
     public SqlAst copy() {
-        QueryRequestAst request = new QueryRequestAst();
-        if (condition != null) {
-            request.setCondition((Condition) ((SqlAst) condition).copy());
-        }
-        SqlFunction fun = new SqlFunction(SqlFunEnum.COUNT, countField);
-        if (distinct) {
-            fun.distinct();
-        }
-        request.notReuse();
-        request.addSelectFields(fun);
-        request.onSyntaxError(onSyntaxError);
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

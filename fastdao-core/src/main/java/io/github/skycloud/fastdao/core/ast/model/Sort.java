@@ -1,7 +1,6 @@
 /**
  * @(#)Order.java, 10月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.model;
 
@@ -10,7 +9,6 @@ import io.github.skycloud.fastdao.core.ast.enums.OrderEnum;
 /**
  * @author yuntian
  */
-
 public class Sort {
 
     private String field;
@@ -23,10 +21,10 @@ public class Sort {
     }
 
     public String getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OrderEnum getOrder() {
-        return order;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 /**
  * @(#)FastDAOCOnfig.java, 10月 31, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.demo.configuration;
 
@@ -14,8 +13,9 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 public class FastDAOConfiguration {
+
     @Bean
-    public void config(){
-        FastDaoConfig.getConfig().setMapUnderscoreToCamelCase(true);
+    public void config() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

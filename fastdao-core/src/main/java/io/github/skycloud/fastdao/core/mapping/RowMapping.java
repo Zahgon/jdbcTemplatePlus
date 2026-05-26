@@ -4,7 +4,6 @@
  */
 package io.github.skycloud.fastdao.core.mapping;
 
-
 import io.github.skycloud.fastdao.core.FastDaoConfig;
 import io.github.skycloud.fastdao.core.annotation.PrimaryKey;
 import io.github.skycloud.fastdao.core.annotation.Table;
@@ -15,7 +14,6 @@ import io.github.skycloud.fastdao.core.reflection.MetaClass;
 import io.github.skycloud.fastdao.core.reflection.MetaField;
 import io.github.skycloud.fastdao.core.util.NameUtil;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
-
 import java.lang.annotation.Annotation;
 import java.util.Collection;
 import java.util.HashMap;
@@ -40,7 +38,7 @@ public class RowMapping implements Pluggable {
     private String tableName;
 
     public static RowMapping of(Class clazz) {
-        return rowMappings.get(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static RowMapping newInstance(Class clazz) {
@@ -54,17 +52,8 @@ public class RowMapping implements Pluggable {
         this.javaClass = clazz;
         this.tableName = getTableName(metaClass);
         for (MetaField metaField : metaClass.metaFields()) {
-            String columnName = FastDaoConfig.getConfig().isMapUnderscoreToCamelCase() ?
-                    NameUtil.mapUnderscoreToCamelCase(metaField.getFieldName())
-                    : metaField.getFieldName();
-            ColumnMapping columnMapping = new ColumnMapping()
-                    .setColumnName(columnName)
-                    .setJavaType(metaField.getFieldType())
-                    .setFieldName(metaField.getFieldName())
-                    .setHandler(TypeHandlerResolver.getTypeHandler(metaField.getFieldType()))
-                    .setPrimary(false)
-                    .setRowMapping(this)
-                    .invokePlugin(clazz);
+            String columnName = FastDaoConfig.getConfig().isMapUnderscoreToCamelCase() ? NameUtil.mapUnderscoreToCamelCase(metaField.getFieldName()) : metaField.getFieldName();
+            ColumnMapping columnMapping = new ColumnMapping().setColumnName(columnName).setJavaType(metaField.getFieldType()).setFieldName(metaField.getFieldName()).setHandler(TypeHandlerResolver.getTypeHandler(metaField.getFieldType())).setPrimary(false).setRowMapping(this).invokePlugin(clazz);
             if (columnMapping == null) {
                 continue;
             }
@@ -78,34 +67,31 @@ public class RowMapping implements Pluggable {
     }
 
     public Class getJavaClass() {
-        return javaClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping getPrimaryKeyColumn() {
-        if (primaryKey == null) {
-            throw new FastDAOException("primary key not defined");
-        }
-        return primaryKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJavaClass(Class javaClass) {
-        this.javaClass = javaClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping getColumnMappingByFieldName(String propName) {
-        return fieldNameMap.get(propName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping getColumnMappingByColumnName(String columnName) {
-        return columnNameMap.get(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String columnName2FieldName(String columnName) {
-        return columnNameMap.get(columnName).getFieldName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String fieldName2ColumnName(String fieldName) {
-        return fieldNameMap.get(fieldName).getColumnName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isPrimaryField(MetaField metaField) {
@@ -129,15 +115,14 @@ public class RowMapping implements Pluggable {
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<ColumnMapping> getColumnMapping() {
-        return fieldNameMap.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, ColumnMapping> getFieldNameMap() {
-        return fieldNameMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

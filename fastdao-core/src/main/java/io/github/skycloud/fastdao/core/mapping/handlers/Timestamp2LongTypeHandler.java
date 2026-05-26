@@ -1,7 +1,6 @@
 /**
  * @(#)TimestampToLongTypeHandler.java, 10月 09, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.mapping.handlers;
 
@@ -16,12 +15,11 @@ public class Timestamp2LongTypeHandler extends BaseTypeHandler<Long> {
 
     @Override
     public Long getNullableValue(ResultSet rs, String columnName) throws SQLException {
-        Timestamp timestamp = rs.getTimestamp(columnName);
-        return timestamp == null ? null : timestamp.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object parseParam(Long param) {
-        return param == null ? null : new Timestamp(param);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

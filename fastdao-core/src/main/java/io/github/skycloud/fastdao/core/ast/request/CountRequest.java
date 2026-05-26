@@ -1,7 +1,6 @@
 /**
  * @(#)ICountRequest.java, 10月 20, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -13,7 +12,7 @@ import io.github.skycloud.fastdao.core.models.Column;
 public interface CountRequest extends ConditionalRequest<CountRequest> {
 
     static CountRequest newInstance() {
-        return new CountRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -30,5 +29,4 @@ public interface CountRequest extends ConditionalRequest<CountRequest> {
      * SELECT COUNT(field)
      */
     CountRequest setCountField(Column field);
-
 }

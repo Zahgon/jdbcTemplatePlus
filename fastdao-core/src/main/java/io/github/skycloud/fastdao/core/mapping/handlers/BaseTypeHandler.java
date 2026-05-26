@@ -1,9 +1,7 @@
-
 package io.github.skycloud.fastdao.core.mapping.handlers;
 
 import io.github.skycloud.fastdao.core.exceptions.ResultSetHandleException;
 import io.github.skycloud.fastdao.core.mapping.TypeHandler;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -14,17 +12,12 @@ public abstract class BaseTypeHandler<T> implements TypeHandler<T> {
 
     @Override
     public Object parseParam(T param) {
-        return param;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T getResult(ResultSet rs, String columnName) throws SQLException {
-        try {
-            T value = getNullableValue(rs, columnName);
-            return rs.wasNull() ? null : value;
-        } catch (Exception e) {
-            throw new ResultSetHandleException(e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract T getNullableValue(ResultSet rs, String columnName) throws SQLException;

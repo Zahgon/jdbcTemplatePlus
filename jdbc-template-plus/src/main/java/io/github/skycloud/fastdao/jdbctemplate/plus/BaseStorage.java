@@ -1,7 +1,6 @@
 /**
  * @(#)AbstractStorage.java, 9月 26, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.jdbctemplate.plus;
 
@@ -31,7 +30,6 @@ import io.github.skycloud.fastdao.core.models.QueryResult;
 import io.github.skycloud.fastdao.core.models.Tuple;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
@@ -49,117 +47,93 @@ public abstract class BaseStorage<DATA, PRIM_KEY> implements Storage<DATA, PRIM_
 
     @Override
     public void afterPropertiesSet() {
-        dataClass = (Class<DATA>) TypeToken.of(this.getClass()).resolveType(BaseStorage.class.getTypeParameters()[0]).getRawType();
-        metaClass = MetaClass.of(dataClass);
-        rowMapping = RowMapping.of(dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DATA selectByPrimaryKey(PRIM_KEY primaryKey) {
-        QueryRequestAst request = new QueryRequestAst().notReuse();
-        request.setCondition(new EqualConditionAst(rowMapping.getPrimaryKeyColumn().getColumnName(), primaryKey));
-        return JdbcTemplateSqlHelper.queryOne(getJdbcTemplate(), request, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<DATA> selectByPrimaryKeys(Collection<PRIM_KEY> primaryKeys) {
-        QueryRequestAst request = new QueryRequestAst().notReuse();
-        request.setCondition(new EqualConditionAst(rowMapping.getPrimaryKeyColumn().getColumnName(), primaryKeys));
-        return JdbcTemplateSqlHelper.query(getJdbcTemplate(), request, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     @Override
     public final List<DATA> selectByPrimaryKeys(PRIM_KEY... primaryKeys) {
-        return selectByPrimaryKeys(Lists.newArrayList(primaryKeys));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<DATA> selectPage(QueryRequest request, Page page) {
-        QueryRequest requestCopy=(QueryRequest)((SqlAst)request).copy();
-        requestCopy.limit(page.getLimit()).offset(page.getOffset()).notReuse();
-        CountRequest countRequest = new CountRequestAst().setCondition(request.getCondition());
-        int count = JdbcTemplateSqlHelper.count(getJdbcTemplate(), countRequest, dataClass);
-        page.setTotal(count);
-        return JdbcTemplateSqlHelper.query(getJdbcTemplate(), requestCopy, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DATA selectOne(QueryRequest queryRequest) {
-        List<DATA> data = select(queryRequest);
-        return data.stream().findFirst().orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<T> selectSingleField(QueryRequest queryRequest, Class<T> clazz) {
-        if (((QueryRequestAst) queryRequest).getSelectFields().size() != 1) {
-            throw new IllegalRequestException("select field not defined");
-        }
-        return JdbcTemplateSqlHelper.querySingleField(getJdbcTemplate(), queryRequest, dataClass,clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<QueryResult<DATA>> selectAdvance(QueryRequest queryRequest) {
-        return JdbcTemplateSqlHelper.selectAdvance(getJdbcTemplate(), queryRequest, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int insert(DATA model) {
-        return insert(model, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int insertSelective(DATA model) {
-        return insert(model, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public int insert(InsertRequest insertRequest, Consumer<Number> doWithGeneratedKey) {
-        Tuple<Integer, Number> result = JdbcTemplateSqlHelper.insert(getJdbcTemplate(), insertRequest, dataClass);
-        if (result.getKey() > 0 && result.getValue() != null) {
-            doWithGeneratedKey.accept(result.getValue());
-        }
-        return result.getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int updateByPrimaryKey(DATA model) {
-        return updateByPrimaryKey(model, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int updateByPrimaryKeySelective(DATA model) {
-        return updateByPrimaryKey(model, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int deleteByPrimaryKey(PRIM_KEY primaryKey) {
-        ColumnMapping primaryKeyColumn = rowMapping.getPrimaryKeyColumn();
-        DeleteRequestAst request = new DeleteRequestAst().notReuse();
-        request.setCondition(new EqualConditionAst(primaryKeyColumn.getColumnName(), primaryKey));
-        request.limit(1);
-        return JdbcTemplateSqlHelper.delete(getJdbcTemplate(), request, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<DATA> select(QueryRequest queryRequest) {
-        return JdbcTemplateSqlHelper.query(getJdbcTemplate(), queryRequest, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int count(CountRequest countRequest) {
-        return JdbcTemplateSqlHelper.count(getJdbcTemplate(), countRequest, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int update(UpdateRequest updateRequest) {
-        return JdbcTemplateSqlHelper.update(getJdbcTemplate(), updateRequest, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int delete(DeleteRequest deleteRequest) {
-        return JdbcTemplateSqlHelper.delete(getJdbcTemplate(), deleteRequest, dataClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract NamedParameterJdbcOperations getJdbcTemplate();
@@ -168,8 +142,7 @@ public abstract class BaseStorage<DATA, PRIM_KEY> implements Storage<DATA, PRIM_
         InsertRequestAst request = new InsertRequestAst().notReuse();
         fillFieldUpdateRequest(t, request, true, selective);
         return insert(request, (key) -> {
-            metaClass.getMetaField(rowMapping.getPrimaryKeyColumn().getFieldName())
-                    .invokeSetter(t, key);
+            metaClass.getMetaField(rowMapping.getPrimaryKeyColumn().getFieldName()).invokeSetter(t, key);
         });
     }
 
@@ -195,5 +168,4 @@ public abstract class BaseStorage<DATA, PRIM_KEY> implements Storage<DATA, PRIM_
             request.addUpdateField(columnMapping.getColumnName(), value);
         }
     }
-
 }

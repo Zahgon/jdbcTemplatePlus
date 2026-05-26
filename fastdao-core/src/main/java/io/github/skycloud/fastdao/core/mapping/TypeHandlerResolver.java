@@ -8,7 +8,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.Maps;
 import io.github.skycloud.fastdao.core.exceptions.FastDAOException;
 import io.github.skycloud.fastdao.core.mapping.handlers.*;
-
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,42 +38,21 @@ public class TypeHandlerResolver {
         register(Long.class, JdbcType.TIME, new Timestamp2LongTypeHandler());
         register(Long.class, JdbcType.DATE, new Timestamp2LongTypeHandler());
         register(Date.class, JdbcType.BIGINT, new Bigint2DateTypeHandler());
-
     }
 
     public synchronized static void register(Class clazz, TypeHandler handler) {
-        if (defaultHandlerMap.putIfAbsent(clazz, handler) != null) {
-            throw new RuntimeException();
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized static void register(Class clazz, JdbcType jdbcType, TypeHandler handler) {
-        typeHanlderMap.putIfAbsent(clazz, new ConcurrentHashMap<>());
-        if (typeHanlderMap.get(clazz).putIfAbsent(jdbcType, handler) != null) {
-            throw new RuntimeException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TypeHandler getTypeHandler(Class clazz) {
-        try {
-            return defaultHandlerMap.get(clazz);
-        } catch (Exception e) {
-            throw new FastDAOException("handler for class {} not exist", clazz.getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TypeHandler getTypeHandler(Class clazz, JdbcType jdbcType) {
-        if (jdbcType == null) {
-            return getTypeHandler(clazz);
-        }
-        Map<JdbcType, TypeHandler> handlerMap = typeHanlderMap.get(clazz);
-        if (handlerMap == null) {
-            return defaultHandlerMap.get(clazz);
-        }
-        TypeHandler handler = handlerMap.get(jdbcType);
-        return handler == null ? defaultHandlerMap.get(clazz) : handler;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 /**
  * @(#)Page.java, 10月 25, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.models;
 
@@ -19,46 +18,38 @@ public class Page {
     private boolean hasNext;
 
     public static Page byLimit(int offset, int limit) {
-        Page page = new Page();
-        page.offset = offset;
-        page.limit = limit;
-        return page;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Page byPage(int pageNumber, int pageSize) {
-        Page page = new Page();
-        page.limit = pageSize;
-        page.offset = (pageNumber - 1) * pageSize;
-        return page;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPageNumber() {
-        return offset / limit + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPageSize() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTotal() {
-        return total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    public int getLimit(){
-        return limit;
+
+    public int getLimit() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    public int getOffset(){
-        return offset;
+
+    public int getOffset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public boolean hasNext() {
-        return hasNext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTotal(int total) {
-        this.total = total;
-        if (total <= limit + offset) {
-            hasNext = false;
-        } else {
-            hasNext = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 /**
  * @(#)Condition.java, 9月 10, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.conditions;
 
@@ -21,39 +20,38 @@ public interface Condition {
     boolean isEmpty();
 
     static AndCondition and() {
-        return new AndConditionAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static AndCondition and(Condition condition) {
-        return new AndConditionAst().and(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static OrCondition or() {
-        return new OrConditionAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static OrCondition or(Condition condition) {
-        return new OrConditionAst().or(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static EqualCondition equal(String column, Object... value) {
-        return new EqualConditionAst(column, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static EqualCondition equal(String column, Collection value) {
-        return new EqualConditionAst(column, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RangeCondition range(String column) {
-        return new RangeConditionAst(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static LikeCondition like(String column, Object value) {
-        return new LikeConditionAst(column, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static IsNullCondition isNull(String column) {
-        return new IsNullConditionAst(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

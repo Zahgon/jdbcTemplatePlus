@@ -1,7 +1,6 @@
 /**
  * @(#)MetaClass.java, 9月 27, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.reflection;
 
@@ -9,7 +8,6 @@ import com.esotericsoftware.reflectasm.MethodAccess;
 import com.google.common.collect.Maps;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
 import org.apache.commons.collections4.CollectionUtils;
-
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
 import java.util.List;
@@ -33,7 +31,7 @@ public class MetaClass {
     private MethodAccess methodAccess;
 
     public static MetaClass of(Class clazz) {
-        return metaClassMap.get(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MetaClass newInstance(Class clazz) {
@@ -53,32 +51,22 @@ public class MetaClass {
     }
 
     MethodAccess getMethodAccess() {
-        return methodAccess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Iterable<MetaField> metaFields() {
-        return map.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T extends Annotation> T getAnnotation(Class<T> clazz) {
-        if (CollectionUtils.isEmpty(annotations)) {
-            return null;
-        }
-        for (Annotation annotation : annotations) {
-            if (annotation.annotationType() != clazz) {
-                continue;
-            }
-            return (T) annotation;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class getJavaClass() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MetaField getMetaField(String fieldName) {
-        return map.get(fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

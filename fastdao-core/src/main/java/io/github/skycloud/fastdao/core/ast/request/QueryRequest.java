@@ -1,7 +1,6 @@
 /**
  * @(#)IQueryRequest.java, 10月 20, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -9,7 +8,6 @@ import io.github.skycloud.fastdao.core.ast.conditions.Condition;
 import io.github.skycloud.fastdao.core.ast.enums.OrderEnum;
 import io.github.skycloud.fastdao.core.ast.model.SqlFunction;
 import io.github.skycloud.fastdao.core.models.Column;
-
 import java.util.Collection;
 
 /**
@@ -18,7 +16,7 @@ import java.util.Collection;
 public interface QueryRequest extends Sortable<QueryRequest>, ConditionalRequest<QueryRequest> {
 
     static QueryRequest newInstance() {
-        return new QueryRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,5 +68,4 @@ public interface QueryRequest extends Sortable<QueryRequest>, ConditionalRequest
      */
     @Override
     QueryRequest addSort(String field, OrderEnum order);
-
 }

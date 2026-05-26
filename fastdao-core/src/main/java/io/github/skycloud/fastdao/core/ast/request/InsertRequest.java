@@ -1,12 +1,10 @@
 /**
  * @(#)IInsertRequest.java, 10月 20, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
 import io.github.skycloud.fastdao.core.models.Column;
-
 import java.util.Collection;
 
 /**
@@ -15,7 +13,7 @@ import java.util.Collection;
 public interface InsertRequest extends FieldUpdateRequest<InsertRequest> {
 
     static InsertRequest newInstance() {
-        return new InsertRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -30,7 +28,6 @@ public interface InsertRequest extends FieldUpdateRequest<InsertRequest> {
     @Override
     InsertRequest addUpdateField(String field, Object value);
 
-
     /**
      * add onDuplicateUpdateField
      */
@@ -43,5 +40,4 @@ public interface InsertRequest extends FieldUpdateRequest<InsertRequest> {
     InsertRequest addOnDuplicateUpdateField(Column field, Object value);
 
     InsertRequest addOnDuplicateUpdateField(String field, Object value);
-
 }

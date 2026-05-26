@@ -1,7 +1,6 @@
 /**
  * @(#)LikeConditionAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.conditions;
 
@@ -13,8 +12,7 @@ import lombok.Getter;
  * @author yuntian
  */
 @Getter
-public
-class LikeConditionAst implements LikeCondition, SqlAst {
+public class LikeConditionAst implements LikeCondition, SqlAst {
 
     private String field;
 
@@ -31,38 +29,31 @@ class LikeConditionAst implements LikeCondition, SqlAst {
 
     @Override
     public boolean isLegal() {
-        return value != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LikeConditionAst matchLeft() {
-        matchLeft = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LikeConditionAst matchRight() {
-        matchRight = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlAst copy() {
-        LikeConditionAst condition = new io.github.skycloud.fastdao.core.ast.conditions.LikeConditionAst(field, value);
-        condition.matchLeft = this.matchLeft;
-        condition.matchRight = this.matchRight;
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

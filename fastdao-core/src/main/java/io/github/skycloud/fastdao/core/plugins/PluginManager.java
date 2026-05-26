@@ -1,7 +1,6 @@
 /**
  * @(#)Plugins.java, 10月 07, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins;
 
@@ -16,7 +15,6 @@ import io.github.skycloud.fastdao.core.plugins.logicdelete.LogicDeletePlugin;
 import io.github.skycloud.fastdao.core.plugins.shard.ShardPlugin;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
 import org.apache.commons.collections4.CollectionUtils;
-
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
@@ -51,17 +49,11 @@ public class PluginManager {
     }
 
     public static void register(Plugin plugin) {
-        plugins.add(plugin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static synchronized void installAllPlugin() {
-        if (installed.get()) {
-            return;
-        }
-        for (Plugin plugin : plugins) {
-            install(plugin);
-        }
-        installed.getAndSet(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void install(Plugin plugin) {
@@ -81,18 +73,7 @@ public class PluginManager {
     }
 
     public static <T extends Pluggable> T plugin(T pluggable, Class clazz) {
-        if (!installed.get()) {
-            installAllPlugin();
-        }
-        Collection<PluggableHandler<T>> collection = (Collection) runtimeHandlers.get(pluggable.getClass());
-        for (PluggableHandler<T> handler : collection) {
-            if (pluggable == null) {
-                break;
-            }
-            pluggable = handler.handle(pluggable, clazz);
-
-        }
-        return pluggable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<PluggableHandler> registerRuntime(Class clazz) {
@@ -105,29 +86,17 @@ public class PluginManager {
                 }
             }
         }
-        List<PluggableHandler> handlers = allHandler.stream()
-                .flatMap(Collection::stream)
-                .sorted(Comparator.comparing(Ordered::getOrder))
-                .map(Ordered::getDelegate)
-                .collect(Collectors.toList());
+        List<PluggableHandler> handlers = allHandler.stream().flatMap(Collection::stream).sorted(Comparator.comparing(Ordered::getOrder)).map(Ordered::getDelegate).collect(Collectors.toList());
         handlers.add(sentinel);
         return handlers;
     }
 
     public static void registerBefore(Class<? extends Plugin> indicatePlugin, Plugin installPlugin) {
-        for (int i = 0; i < plugins.size(); i++) {
-            if (plugins.get(i).getClass() == indicatePlugin) {
-                plugins.add(i, installPlugin);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void registerAfter(Class<? extends Plugin> indicatePlugin, Plugin installPlugin) {
-        for (int i = 0; i < plugins.size(); i++) {
-            if (plugins.get(i).getClass() == indicatePlugin) {
-                plugins.add(i + 1, installPlugin);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Ordered<T> {
@@ -142,11 +111,11 @@ public class PluginManager {
         }
 
         public T getDelegate() {
-            return delegate;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getOrder() {
-            return order;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

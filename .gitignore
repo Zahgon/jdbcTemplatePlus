@@ -7,3 +7,7 @@ Thumbs.db
 *.iml
 tags
 logs/
+
+.aider*
+.commit0_scripts/
+.github/workflows/

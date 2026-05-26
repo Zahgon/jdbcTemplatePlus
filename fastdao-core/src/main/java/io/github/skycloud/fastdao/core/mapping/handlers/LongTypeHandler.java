@@ -1,7 +1,6 @@
 /**
  * @(#)LongHandler.java, 10月 03, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.mapping.handlers;
 
@@ -15,7 +14,6 @@ public class LongTypeHandler extends BaseTypeHandler<Long> {
 
     @Override
     public Long getNullableValue(ResultSet rs, String columnName) throws SQLException {
-        return rs.getLong(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

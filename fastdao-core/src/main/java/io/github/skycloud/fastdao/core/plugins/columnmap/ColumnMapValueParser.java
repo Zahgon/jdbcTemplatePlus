@@ -1,14 +1,12 @@
 /**
  * @(#)ColumnMapValueParser.java, 10月 13, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins.columnmap;
 
 import io.github.skycloud.fastdao.core.ast.ValueParser;
 import io.github.skycloud.fastdao.core.mapping.RowMapping;
 import io.github.skycloud.fastdao.core.mapping.TypeHandler;
-
 import java.util.Map;
 
 /**
@@ -24,18 +22,17 @@ public class ColumnMapValueParser implements ValueParser {
         this.delegate = delegate;
         this.rowMapping = rowMapping;
     }
+
     /**
      * convert java type to jdbcType
      */
     @Override
     public String parseValue(String field, Object value) {
-        TypeHandler handler = rowMapping.getColumnMappingByColumnName(field).getHandler();
-        value = handler.parseParam(value);
-        return delegate.parseValue(field, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getParamMap() {
-        return delegate.getParamMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 /**
  * @(#)FastDaoConfig.java, 10月 13, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core;
 
@@ -14,16 +13,16 @@ public class FastDaoConfig {
     private static FastDaoConfig config = new FastDaoConfig();
 
     public static FastDaoConfig getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean mapUnderscoreToCamelCase = false;
 
     public boolean isMapUnderscoreToCamelCase() {
-        return mapUnderscoreToCamelCase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMapUnderscoreToCamelCase(boolean mapUnderscoreToCamelCase) {
-        this.mapUnderscoreToCamelCase = mapUnderscoreToCamelCase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

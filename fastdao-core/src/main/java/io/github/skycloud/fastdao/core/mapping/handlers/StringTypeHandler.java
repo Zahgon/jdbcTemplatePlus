@@ -1,7 +1,6 @@
 /**
  * @(#)StringHandler.java, 9月 28, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.mapping.handlers;
 
@@ -15,6 +14,6 @@ public class StringTypeHandler extends BaseTypeHandler<String> {
 
     @Override
     public String getNullableValue(ResultSet rs, String columnName) throws SQLException {
-        return rs.getString(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

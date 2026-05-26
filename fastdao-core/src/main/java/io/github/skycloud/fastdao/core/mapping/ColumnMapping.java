@@ -1,12 +1,10 @@
 /**
  * @(#)FieldMapper.java, 9月 28, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.mapping;
 
 import io.github.skycloud.fastdao.core.plugins.Pluggable;
-
 import java.sql.JDBCType;
 
 /**
@@ -29,65 +27,58 @@ public class ColumnMapping implements Pluggable {
     private RowMapping rowMapping;
 
     public String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setFieldName(String fieldName) {
-        this.fieldName = fieldName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getColumnName() {
-        return columnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setColumnName(String columnName) {
-        this.columnName = columnName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class getJavaType() {
-        return javaType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setJavaType(Class javaType) {
-        this.javaType = javaType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JdbcType getJdbcType() {
-        return jdbcType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setJdbcType(JdbcType jdbcType) {
-        this.jdbcType = jdbcType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeHandler getHandler() {
-        return handler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setHandler(TypeHandler handler) {
-        this.handler = handler;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrimary() {
-        return primary;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setPrimary(boolean primary) {
-        this.primary = primary;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowMapping getRowMapping() {
-        return rowMapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ColumnMapping setRowMapping(RowMapping rowMapping) {
-        this.rowMapping = rowMapping;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

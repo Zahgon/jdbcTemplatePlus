@@ -1,7 +1,6 @@
 /**
  * @(#)BindAndConditionAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.conditions.bind;
 
@@ -21,6 +20,6 @@ public class BindAndConditionAst<P extends ConditionalRequest<P>> extends AndCon
 
     @Override
     public P endCondition() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

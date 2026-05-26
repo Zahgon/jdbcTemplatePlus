@@ -1,7 +1,6 @@
 /**
  * @(#)SqlVisitor.java, 10月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.visitor;
 
@@ -26,13 +25,11 @@ import io.github.skycloud.fastdao.core.exceptions.IllegalConditionException;
 import io.github.skycloud.fastdao.core.exceptions.IllegalRequestException;
 import io.github.skycloud.fastdao.core.models.Column;
 import org.apache.commons.collections4.CollectionUtils;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
-
 import static io.github.skycloud.fastdao.core.ast.constants.SQLConstant.SPACE;
 import static io.github.skycloud.fastdao.core.ast.constants.SQLConstant.UNQUOTE;
 
@@ -41,40 +38,16 @@ import static io.github.skycloud.fastdao.core.ast.constants.SQLConstant.UNQUOTE;
  */
 public class MysqlVisitor extends SqlVisitor {
 
-
     public MysqlVisitor(String tableName, ValueParser valueParser) {
         super(tableName, valueParser);
     }
 
     @Override
     public void visit(QueryRequestAst request) {
-        sb.append(SQLConstant.SELECT);
-        if (request.isDistinct()) {
-            sb.append(SQLConstant.DISTINCT);
-        }
-        if (CollectionUtils.isEmpty(request.getSelectFields())) {
-            sb.append(SQLConstant.ALL_FIELD);
-        } else {
-            boolean single = request.getSelectFields().size() == 1;
-            visitCollection(request.getSelectFields(), field -> {
-                if (field instanceof String) {
-                    visitField((String) field);
-                } else if (field instanceof SqlFunction) {
-                    visitFunction((SqlFunction) field, single);
-                }
-            }, SQLConstant.COMMA);
-
-        }
-        sb.append(SQLConstant.FROM);
-        visitField(tableName);
-        visitWhereClause(request.getCondition());
-        visitGroupBy(request.getGroupByFields());
-        visitHaving(request.getHavingCondition());
-        visit(request.getSortLimitClause());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitHaving(Condition condition) {
-
         // if no condition exist then return all data
         if (condition == null) {
             return;
@@ -120,30 +93,7 @@ public class MysqlVisitor extends SqlVisitor {
 
     @Override
     public void visit(SortLimitClause sortLimitClause) {
-        if (sortLimitClause == null) {
-            return;
-        }
-        if (CollectionUtils.isNotEmpty(sortLimitClause.getSorts())) {
-            sb.append(SQLConstant.ORDER_BY);
-            List<Sort> sorts = sortLimitClause.getSorts();
-            visitCollection(sorts, this::visit, SQLConstant.COMMA);
-        }
-
-        // visit limit part
-        Integer limit = sortLimitClause.getLimit();
-        Integer offset = sortLimitClause.getOffset();
-        if (limit != null) {
-            sb.append(SQLConstant.LIMIT);
-            if (offset != null) {
-                sb.append(offset);
-                sb.append(SQLConstant.COMMA);
-            }
-            sb.append(limit);
-        } else {
-            if (offset != null) {
-                throw new IllegalRequestException("offset is defined but limit is not defined");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitFieldSetClause(Map<String, Object> setFields) {
@@ -166,103 +116,48 @@ public class MysqlVisitor extends SqlVisitor {
 
     @Override
     public void visit(UpdateRequestAst request) {
-        sb.append(SQLConstant.UPDATE);
-        visitField(tableName);
-        sb.append(SQLConstant.SET);
-        visitFieldSetClause(request.getUpdateFields());
-        visitWhereClause(request.getCondition());
-        visit(request.getSortLimitClause());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(DeleteRequestAst request) {
-        sb.append(SQLConstant.DELETE);
-        sb.append(SQLConstant.FROM);
-        visitField(tableName);
-        visitWhereClause(request.getCondition());
-        visit(request.getSortLimitClause());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(InsertRequestAst request) {
-        sb.append(SQLConstant.INSERT_INTO);
-        visitField(tableName);
-        visitValueInsertClause(request.getUpdateFields());
-        if (CollectionUtils.sizeIsEmpty(request.getOnDuplicateKeyUpdateFields())) {
-            return;
-        }
-        for (Entry entry : request.getOnDuplicateKeyUpdateFields().entrySet()) {
-            if (entry.getValue() == null) {
-                entry.setValue(request.getUpdateFields().get(entry.getKey()));
-            }
-        }
-        sb.append(SQLConstant.ON_DUPLICATE_KEY_UPDATE);
-        visitFieldSetClause(request.getOnDuplicateKeyUpdateFields());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void visit(AndConditionAst condition) {
-        visitConditions(condition.getSubConditions(), cond -> ((SqlAst) cond).accept(this), SQLConstant.AND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void visit(OrConditionAst condition) {
-        sb.append(SQLConstant.LB);
-        visitConditions(condition.getSubConditions(), cond -> ((SqlAst) cond).accept(this), SQLConstant.OR);
-        sb.append(SQLConstant.RB);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void visit(EqualConditionAst condition) {
-        visitField(condition.getField());
-        if (condition.getValue() instanceof Collection) {
-            sb.append(SQLConstant.IN);
-            sb.append(SQLConstant.LB);
-            visitValue(condition.getField(), condition.getValue());
-            sb.append(SQLConstant.RB);
-        } else {
-            sb.append(SQLConstant.EQUAL);
-            visitValue(condition.getField(), condition.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void visit(RangeConditionAst condition) {
-        if (condition.getGt() != null) {
-            visitField(condition.getField());
-            sb.append(condition.isEgt() ? SQLConstant.GTE : SQLConstant.GT);
-            visitValue(condition.getField(), condition.getGt());
-            if (condition.getLt() != null) {
-                sb.append(SQLConstant.AND);
-            }
-        }
-        if (condition.getLt() != null) {
-            visitField(condition.getField());
-            sb.append(condition.isElt() ? SQLConstant.LTE : SQLConstant.LT);
-            visitValue(condition.getField(), condition.getLt());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void visit(LikeConditionAst condition) {
-        visitField(condition.getField());
-        sb.append(SQLConstant.LIKE);
-        String value =
-                (condition.isMatchLeft() ? "%" : "") + condition.getValue() + (condition.isMatchRight() ? "%" : "");
-        visitValue(condition.getField(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(IsNullConditionAst condition) {
-        visitField(condition.getField());
-        sb.append(SQLConstant.IS_NULL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void visit(Sort sort) {
         visitField(sort.getField());
@@ -271,31 +166,11 @@ public class MysqlVisitor extends SqlVisitor {
     }
 
     protected void visitValue(String field, Object value) {
-        if (value instanceof SqlFunction) {
-            visitFunction((SqlFunction) value, true);
-        } else if (value instanceof Column) {
-            visitField(((Column) value).getName());
-        } else {
-            sb.append(valueParser.parseValue(field, value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void visitFunction(SqlFunction function, boolean isValue) {
-        sb.append(function.getType().name());
-        sb.append(SQLConstant.LB);
-        if (function.isDistinct()) {
-            sb.append(SQLConstant.DISTINCT);
-        }
-        if (function.getField() != null) {
-            visitField(function.getField());
-        } else {
-            sb.append(SQLConstant.ALL_FIELD);
-        }
-        sb.append(SQLConstant.RB);
-        if (!isValue) {
-            sb.append(SQLConstant.AS);
-            visitField(function.genKey());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitField(String field) {
@@ -304,7 +179,6 @@ public class MysqlVisitor extends SqlVisitor {
         sb.append(UNQUOTE);
         sb.append(SPACE);
     }
-
 
     private <T> void visitCollection(Collection<T> collection, Consumer<T> action, String separator) {
         boolean first = true;

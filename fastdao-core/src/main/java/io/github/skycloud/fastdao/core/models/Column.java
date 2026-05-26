@@ -1,7 +1,6 @@
 /**
  * @(#)Column.java, 9月 30, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.models;
 
@@ -13,13 +12,11 @@ import io.github.skycloud.fastdao.core.ast.conditions.LikeCondition;
 import io.github.skycloud.fastdao.core.ast.conditions.LikeConditionAst;
 import io.github.skycloud.fastdao.core.ast.conditions.RangeCondition;
 import io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst;
-
 import java.util.Collection;
 
 /**
  * @author yuntian
  */
-
 public class Column {
 
     public Column(String name) {
@@ -32,43 +29,42 @@ public class Column {
     private SqlFunctions sqlFunctions;
 
     public EqualCondition eq(Object... value) {
-        return new EqualConditionAst(this.name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EqualCondition eq(Collection value) {
-        return new EqualConditionAst(this.name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RangeCondition gt(Object value) {
-        return new RangeConditionAst(name).gt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RangeCondition lt(Object value) {
-        return new RangeConditionAst(name).lt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RangeCondition gte(Object value) {
-        return new RangeConditionAst(name).gte(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RangeCondition lte(Object value) {
-        return new RangeConditionAst(name).lte(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LikeCondition like(Object value) {
-        return new LikeConditionAst(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IsNullCondition isNull() {
-        return new IsNullConditionAst(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlFunctions fun() {
-        return sqlFunctions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

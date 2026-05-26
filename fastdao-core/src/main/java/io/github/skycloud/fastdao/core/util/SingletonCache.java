@@ -1,7 +1,6 @@
 /**
  * @(#)SingletonMap.java, 10月 17, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.util;
 
@@ -25,68 +24,61 @@ public class SingletonCache<K, V> implements Map<K, V> {
 
     @Override
     public int size() {
-        return delegate.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return delegate.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        return delegate.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return delegate.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V get(Object key) {
-        V value = delegate.get(key);
-        K k = (K) key;
-        if (value == null) {
-            return put(k, onLoad.load(k));
-        } else {
-            return value;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized V put(K key, V value) {
-        delegate.putIfAbsent(key, value);
-        return delegate.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized V remove(Object key) {
-        return delegate.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void putAll(Map<? extends K, ? extends V> m) {
-        m.forEach((k, v) -> delegate.put(k, v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void clear() {
-        delegate.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<K> keySet() {
-        return delegate.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<V> values() {
-        return delegate.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Entry<K, V>> entrySet() {
-        return delegate.entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

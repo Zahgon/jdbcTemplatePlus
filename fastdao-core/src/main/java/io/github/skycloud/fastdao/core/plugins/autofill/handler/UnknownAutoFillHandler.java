@@ -1,4 +1,3 @@
-
 package io.github.skycloud.fastdao.core.plugins.autofill.handler;
 
 import io.github.skycloud.fastdao.core.ast.request.Request;
@@ -11,6 +10,6 @@ public class UnknownAutoFillHandler implements AutoFillHandler {
 
     @Override
     public Object handle(Request request) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

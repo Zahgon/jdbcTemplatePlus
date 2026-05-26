@@ -1,7 +1,6 @@
 /**
  * @(#)QueryResult.java, 10月 27, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.models;
 
@@ -9,7 +8,6 @@ import io.github.skycloud.fastdao.core.ast.enums.SqlFunEnum;
 import io.github.skycloud.fastdao.core.ast.model.SqlFunction;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.util.Map;
 
 /**
@@ -29,14 +27,14 @@ public class QueryResult<DATA> {
     }
 
     public Object getSqlFunData(SqlFunEnum type, Column field) {
-        return sqlFunData.get(type.genKey(field.getName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    public Object getFunResult(SqlFunction fun){
-        return sqlFunData.get(fun.genKey());
+
+    public Object getFunResult(SqlFunction fun) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DATA getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

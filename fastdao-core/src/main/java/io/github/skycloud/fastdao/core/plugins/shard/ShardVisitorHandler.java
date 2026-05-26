@@ -1,7 +1,6 @@
 /**
  * @(#)ShardVisitorHandler.java, 10月 12, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins.shard;
 
@@ -16,9 +15,6 @@ public class ShardVisitorHandler implements PluggableHandler<SqlVisitor> {
 
     @Override
     public SqlVisitor handle(SqlVisitor pluggable, Class clazz) {
-        if (StringUtils.isNotEmpty(ShardUtil.getCurrentSuffix())) {
-            pluggable.setTableName(pluggable.getTableName() + ShardUtil.getCurrentSuffix());
-        }
-        return pluggable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

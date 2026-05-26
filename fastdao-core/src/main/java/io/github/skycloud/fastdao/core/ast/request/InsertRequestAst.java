@@ -1,7 +1,6 @@
 /**
  * @(#)InsertRequestAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -11,7 +10,6 @@ import io.github.skycloud.fastdao.core.ast.visitor.Visitor;
 import io.github.skycloud.fastdao.core.exceptions.IllegalConditionException;
 import io.github.skycloud.fastdao.core.exceptions.IllegalRequestException;
 import io.github.skycloud.fastdao.core.models.Column;
-
 import java.util.Collection;
 import java.util.Map;
 import java.util.function.Function;
@@ -19,7 +17,6 @@ import java.util.function.Function;
 /**
  * @author yuntian
  */
-
 public class InsertRequestAst implements InsertRequest, SqlAst {
 
     private Map<String, Object> updateFields = Maps.newLinkedHashMap();
@@ -32,102 +29,75 @@ public class InsertRequestAst implements InsertRequest, SqlAst {
 
     @Override
     public InsertRequest addUpdateField(Column field, Object value) {
-        updateFields.put(field.getName(), value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addUpdateField(String field, Object value) {
-        updateFields.put(field, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addOnDuplicateUpdateField(Column... fields) {
-        for (Column field : fields) {
-            addOnDuplicateUpdateField(field.getName(), null);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addOnDuplicateUpdateField(String... fields) {
-        for (String field : fields) {
-            addOnDuplicateUpdateField(field, null);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addOnDuplicateUpdateField(Column field, Object value) {
-        addOnDuplicateUpdateField(field.getName(), value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addOnDuplicateUpdateField(String field, Object value) {
-        onDuplicateKeyUpdateFields.put(field, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InsertRequest addOnDuplicateUpdateField(Collection fields) {
-        for (Object field : fields) {
-            if (field instanceof Column) {
-                addOnDuplicateUpdateField(((Column) field).getName(), null);
-            } else if (field instanceof String) {
-                addOnDuplicateUpdateField((String) field, null);
-            } else {
-                throw new IllegalRequestException("only Column, String is allowed as onDuplicateUpdateField type");
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getUpdateFields() {
-        return updateFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getOnDuplicateKeyUpdateFields() {
-        return onDuplicateKeyUpdateFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Request> T onSyntaxError(Function<IllegalConditionException, ?> action) {
-        onSyntaxError = action;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<IllegalConditionException, ?> getOnSyntaxError() {
-        return onSyntaxError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Request> T notReuse() {
-        reuse = false;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReuse() {
-        return reuse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlAst copy() {
-        io.github.skycloud.fastdao.core.ast.request.InsertRequestAst request = new io.github.skycloud.fastdao.core.ast.request.InsertRequestAst();
-        request.updateFields = Maps.newLinkedHashMap(updateFields);
-        request.onSyntaxError = onSyntaxError;
-        request.onDuplicateKeyUpdateFields = onDuplicateKeyUpdateFields;
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

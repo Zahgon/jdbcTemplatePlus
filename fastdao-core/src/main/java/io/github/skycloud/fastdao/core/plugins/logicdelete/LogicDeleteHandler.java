@@ -13,7 +13,6 @@ import io.github.skycloud.fastdao.core.reflection.MetaField;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
 import org.apache.commons.beanutils.ConvertUtils;
 import org.apache.commons.collections4.CollectionUtils;
-
 import java.util.List;
 
 public class LogicDeleteHandler implements PluggableHandler<Request> {
@@ -29,15 +28,8 @@ public class LogicDeleteHandler implements PluggableHandler<Request> {
      */
     @Override
     public Request handle(Request pluggable, Class modelClass) {
-        Model model = cache.get(modelClass);
-        if (!model.match) {
-            return pluggable;
-        }
-        LogicDeleteVisitor visitor = new LogicDeleteVisitor(model.columnName, model.undeleted);
-        ((SqlAst) pluggable).accept(visitor);
-        return pluggable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private Model checkAnnotation(Class modelClass) {
         List<Tuple<MetaField, LogicDelete>> annotatedFields = MetaClassUtil.getAnnotatedFields(MetaClass.of(modelClass), LogicDelete.class);
@@ -68,7 +60,5 @@ public class LogicDeleteHandler implements PluggableHandler<Request> {
         private Object deleted;
 
         private Object undeleted;
-
     }
-
 }

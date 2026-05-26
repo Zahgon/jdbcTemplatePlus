@@ -1,12 +1,10 @@
 /**
  * @(#)Fun.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.models;
 
 import io.github.skycloud.fastdao.core.ast.model.SqlFunction;
-
 import static io.github.skycloud.fastdao.core.ast.enums.SqlFunEnum.AVG;
 import static io.github.skycloud.fastdao.core.ast.enums.SqlFunEnum.COUNT;
 import static io.github.skycloud.fastdao.core.ast.enums.SqlFunEnum.MAX;
@@ -25,22 +23,22 @@ public class SqlFunctions {
     }
 
     public SqlFunction MAX() {
-        return new SqlFunction(MAX, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlFunction MIN() {
-        return new SqlFunction(MIN, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlFunction AVG() {
-        return new SqlFunction(AVG, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlFunction SUM() {
-        return new SqlFunction(SUM, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlFunction COUNT() {
-        return new SqlFunction(COUNT, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

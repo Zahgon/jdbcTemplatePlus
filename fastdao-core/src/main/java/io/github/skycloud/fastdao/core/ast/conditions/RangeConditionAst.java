@@ -1,7 +1,6 @@
 /**
  * @(#)RangeConditionAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.conditions;
 
@@ -13,8 +12,7 @@ import lombok.Getter;
  * @author yuntian
  */
 @Getter
-public
-class RangeConditionAst implements RangeCondition, SqlAst {
+public class RangeConditionAst implements RangeCondition, SqlAst {
 
     private String field;
 
@@ -32,56 +30,41 @@ class RangeConditionAst implements RangeCondition, SqlAst {
 
     @Override
     public io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst gt(Object value) {
-        this.gt = value;
-        this.egt = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst gte(Object value) {
-        this.gt = value;
-        this.egt = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst lt(Object value) {
-        this.lt = value;
-        this.elt = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst lte(Object value) {
-        this.lt = value;
-        this.elt = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLegal() {
-        return gt != null || lt != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlAst copy() {
-        io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst condition = new io.github.skycloud.fastdao.core.ast.conditions.RangeConditionAst(field);
-        condition.gt = gt;
-        condition.lt = lt;
-        condition.egt = egt;
-        condition.elt = elt;
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

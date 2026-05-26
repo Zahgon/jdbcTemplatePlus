@@ -1,7 +1,6 @@
 /**
  * @(#)QueryRequestAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -16,7 +15,6 @@ import io.github.skycloud.fastdao.core.exceptions.IllegalConditionException;
 import io.github.skycloud.fastdao.core.exceptions.IllegalRequestException;
 import io.github.skycloud.fastdao.core.models.Column;
 import lombok.Getter;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
@@ -25,8 +23,7 @@ import java.util.function.Function;
  * @author yuntian
  */
 @Getter
-public
-class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
+public class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
 
     private Condition condition;
 
@@ -47,42 +44,22 @@ class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
 
     @Override
     public QueryRequest addSelectFields(Column... fields) {
-        for (Column field : fields) {
-            addSelectField(field.getName());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest addSelectFields(SqlFunction... functions) {
-        for (SqlFunction fun : functions) {
-            addSelectField(fun);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest addSelectFields(String... fields) {
-        for (String field : fields) {
-            addSelectField(field);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest addSelectFields(Collection fields) {
-        for (Object field : fields) {
-            if (field instanceof Column) {
-                addSelectField(((Column) field).getName());
-            } else if (field instanceof String) {
-                addSelectField(field);
-            } else if (field instanceof SqlFunction) {
-                addSelectField(field);
-            } else {
-                throw new IllegalRequestException("only Column ,SqlFun ,String is allowed as fields type");
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addSelectField(Object field) {
@@ -91,80 +68,67 @@ class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
 
     @Override
     public QueryRequest setCondition(Condition condition) {
-        this.condition = condition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public io.github.skycloud.fastdao.core.ast.request.QueryRequestAst distinct() {
-        distinct = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest groupBy(Column... columns) {
-        for(Column column:columns){
-            groupByFields.add(column.getName());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest having(Condition condition) {
-        havingCondition = condition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest limit(int limit) {
-        sortLimitClause.setLimit(limit);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest offset(int offset) {
-        sortLimitClause.setOffset(offset);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest addSort(Column column, OrderEnum order) {
-        sortLimitClause.addSort(column.getName(), order);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public QueryRequest addSort(String field, OrderEnum order) {
-        sortLimitClause.addSort(field, order);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Condition getCondition() {
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public <T extends Request> T onSyntaxError(Function<IllegalConditionException, ?> action) {
-        this.onSyntaxError = action;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<IllegalConditionException, ?> getOnSyntaxError() {
-        return onSyntaxError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Request> T notReuse() {
-        reuse = false;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReuse() {
-        return reuse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,17 +136,7 @@ class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
      */
     @Override
     public SqlAst copy() {
-        io.github.skycloud.fastdao.core.ast.request.QueryRequestAst request = new io.github.skycloud.fastdao.core.ast.request.QueryRequestAst();
-        request.selectFields = Lists.newArrayList(selectFields);
-        if (condition != null) {
-            request.condition = (Condition) ((SqlAst) condition).copy();
-        }
-        request.distinct = distinct;
-        request.sortLimitClause = (SortLimitClause) sortLimitClause.copy();
-        request.onSyntaxError = onSyntaxError;
-        request.havingCondition = havingCondition;
-        request.groupByFields = groupByFields;
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,6 +144,6 @@ class QueryRequestAst implements QueryRequest, SqlAst, Sortable<QueryRequest> {
      */
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

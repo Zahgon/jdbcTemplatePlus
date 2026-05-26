@@ -1,7 +1,6 @@
 /**
  * @(#)ColumnMappingRequestHandler.java, 10月 13, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins.columnmap;
 
@@ -16,6 +15,6 @@ public class ColumnMappingValueParserHandler implements PluggableHandler<ValuePa
 
     @Override
     public ValueParser handle(ValueParser pluggable, Class clazz) {
-        return new ColumnMapValueParser(pluggable, RowMapping.of(clazz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

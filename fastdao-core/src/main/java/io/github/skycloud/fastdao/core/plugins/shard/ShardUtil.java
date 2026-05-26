@@ -1,7 +1,6 @@
 /**
  * @(#)ShardUtil.java, 10月 07, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins.shard;
 
@@ -15,24 +14,22 @@ public class ShardUtil {
     private static ThreadLocal<Boolean> autoClear = new ThreadLocal<>();
 
     public static void setShardSuffixOnce(String suffix) {
-        threadLocalSuffix.set(suffix);
-        autoClear.set(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setShardSuffixTillClear(String suffix) {
-        threadLocalSuffix.set(suffix);
-        autoClear.set(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void clearShardSuffix() {
-        threadLocalSuffix.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getCurrentSuffix() {
-        return threadLocalSuffix.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean needAutoClear() {
-        return autoClear.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

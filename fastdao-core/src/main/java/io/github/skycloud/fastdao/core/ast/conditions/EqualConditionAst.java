@@ -1,7 +1,6 @@
 /**
  * @(#)EqualConditionAst.java, 11月 01, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.conditions;
 
@@ -10,15 +9,13 @@ import io.github.skycloud.fastdao.core.ast.SqlAst;
 import io.github.skycloud.fastdao.core.ast.visitor.Visitor;
 import lombok.Getter;
 import org.apache.commons.collections4.CollectionUtils;
-
 import java.util.Collection;
 
 /**
  * @author yuntian
  */
 @Getter
-public
-class EqualConditionAst implements EqualCondition, SqlAst {
+public class EqualConditionAst implements EqualCondition, SqlAst {
 
     private String field;
 
@@ -43,35 +40,25 @@ class EqualConditionAst implements EqualCondition, SqlAst {
         } else {
             this.value = value;
         }
-
     }
 
     @Override
     public boolean isLegal() {
-        if (value instanceof Collection) {
-            if (CollectionUtils.isEmpty((Collection) value)) {
-                return false;
-            }
-        } else {
-            return value != null;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlAst copy() {
-        return new EqualConditionAst(field, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

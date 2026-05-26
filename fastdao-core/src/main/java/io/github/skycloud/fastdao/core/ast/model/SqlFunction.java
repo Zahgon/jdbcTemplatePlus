@@ -1,7 +1,6 @@
 /**
  * @(#)SqlFunction.java, 10月 27, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.model;
 
@@ -31,12 +30,10 @@ public class SqlFunction {
     }
 
     public SqlFunction distinct() {
-        this.distinct = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String genKey() {
-        return type.genKey(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

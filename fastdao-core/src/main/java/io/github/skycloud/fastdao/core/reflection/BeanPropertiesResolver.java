@@ -1,14 +1,12 @@
 /**
  * @(#)IntrospectorWrapper.java, 9月 28, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.reflection;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import io.github.skycloud.fastdao.core.exceptions.MetaDataException;
-
 import java.beans.BeanInfo;
 import java.beans.Introspector;
 import java.beans.MethodDescriptor;
@@ -22,13 +20,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import static java.util.Locale.ENGLISH;
 
 /**
  * @author yuntian
  */
-
 class BeanPropertiesResolver {
 
     private static final String GET_PREFIX = "get";
@@ -38,35 +34,7 @@ class BeanPropertiesResolver {
     private static final String SET_PREFIX = "set";
 
     static List<BeanProperty> findBeanProperties(Class clazz) {
-        try {
-            List<BeanProperty> result = Lists.newArrayList();
-            Map<String, MethodDescriptor> methods = Maps.newHashMap();
-            Map<String, Field> fieldMap = getFields(clazz).stream()
-                    .collect(Collectors.toMap(Field::getName, Function.identity()));
-            BeanInfo beanInfo = Introspector.getBeanInfo(clazz);
-            for (MethodDescriptor md : beanInfo.getMethodDescriptors()) {
-                methods.put(md.getName(), md);
-            }
-            Arrays.stream(beanInfo.getPropertyDescriptors()).forEach(pd -> {
-                String name = pd.getName();
-                String getter = findGetterName(pd, methods);
-                String setter = findSetterName(pd, methods);
-                if (getter == null || setter == null) {
-                    return;
-                }
-                Field field = fieldMap.get(name);
-                BeanProperty beanProperty = new BeanProperty();
-                beanProperty.setName(name)
-                        .setSetterName(setter)
-                        .setGetterName(getter)
-                        .setType(pd.getPropertyType())
-                        .setAnnotations(getAnnotations(field));
-                result.add(beanProperty);
-            });
-            return result;
-        } catch (Exception e) {
-            throw new MetaDataException("BeanInfo create fail");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Annotation> getAnnotations(Field field) {

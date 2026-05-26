@@ -1,7 +1,6 @@
 /**
  * @(#)RowMapperWrapper.java, 10月 19, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.jdbctemplate.plus;
 
@@ -15,7 +14,6 @@ import io.github.skycloud.fastdao.core.reflection.MetaClass;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.jdbc.core.RowMapper;
-
 import java.sql.ResultSet;
 import java.util.Collection;
 import java.util.List;
@@ -36,9 +34,8 @@ public class RowMapperWrapper<T> {
 
     private RowMapping rowMapping;
 
-
     public static <T> RowMapperWrapper<T> of(Class<T> clazz) {
-        return rowMappings.get(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static RowMapperWrapper newInstance(Class clazz) {
@@ -52,36 +49,11 @@ public class RowMapperWrapper<T> {
     }
 
     public RowMapper<T> getMapper(Collection<Object> columns) {
-        return (rs, rowNum) -> {
-            try {
-                return buildData(rs, columns);
-            } catch (Exception e) {
-                throw new RuntimeException();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RowMapper<QueryResult<T>> getMapperAdvance(Collection<Object> columns) {
-        return (rs, rowNum) -> {
-            try {
-                QueryResult result = new QueryResult<>();
-                Object data = buildData(rs, columns);
-                Map<String, Object> functionData = Maps.newHashMap();
-                List<SqlFunction> functions = (List) columns.stream().filter(x -> x instanceof SqlFunction).collect(Collectors.toList());
-                if (columns.size() == 1&&functions.size()==1) {
-                    functionData.put(functions.get(0).genKey(), rs.getLong(1));
-                } else {
-                    for (SqlFunction function : functions) {
-                        functionData.put(function.genKey(), rs.getLong(function.genKey()));
-                    }
-                }
-                result.setData(data);
-                result.setSqlFunData(functionData);
-                return result;
-            } catch (Exception e) {
-                throw new RuntimeException();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private T buildData(ResultSet resultSet, Collection<Object> columns) throws Exception {

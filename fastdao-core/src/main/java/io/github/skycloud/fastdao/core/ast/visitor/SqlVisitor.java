@@ -1,7 +1,6 @@
 /**
  * @(#)SqlVisitor.java, 10月 12, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.visitor;
 
@@ -27,19 +26,18 @@ public abstract class SqlVisitor implements Visitor {
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlVisitor setTableName(String tableName) {
-        this.tableName = tableName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLegal() {
-        return isLegal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSql() {
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

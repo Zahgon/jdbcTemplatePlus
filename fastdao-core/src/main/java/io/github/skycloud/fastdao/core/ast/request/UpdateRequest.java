@@ -1,7 +1,6 @@
 /**
  * @(#)IUpdateRequest.java, 10月 20, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
@@ -14,7 +13,7 @@ import io.github.skycloud.fastdao.core.models.Column;
 public interface UpdateRequest extends Sortable<UpdateRequest>, ConditionalRequest<UpdateRequest>, FieldUpdateRequest<UpdateRequest> {
 
     static UpdateRequest newInstance() {
-        return new UpdateRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,6 +51,4 @@ public interface UpdateRequest extends Sortable<UpdateRequest>, ConditionalReque
      */
     @Override
     UpdateRequest addSort(String field, OrderEnum order);
-
-
 }

@@ -1,7 +1,6 @@
 /**
  * @(#)SortLimitClause.java, 10月 07, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.model;
 
@@ -9,7 +8,6 @@ import com.google.common.collect.Lists;
 import io.github.skycloud.fastdao.core.ast.SqlAst;
 import io.github.skycloud.fastdao.core.ast.enums.OrderEnum;
 import io.github.skycloud.fastdao.core.ast.visitor.Visitor;
-
 import java.util.List;
 
 /**
@@ -24,46 +22,40 @@ public class SortLimitClause implements SqlAst {
     private Integer offset;
 
     public List<Sort> getSorts() {
-        return sorts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSorts(List<Sort> sorts) {
-        this.sorts = sorts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLimit(Integer limit) {
-        this.limit = limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getOffset() {
-        return offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOffset(Integer offset) {
-        this.offset = offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSort(String field, OrderEnum order) {
-        this.sorts.add(new Sort(field, order));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Visitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SqlAst copy() {
-        SortLimitClause sortLimitClause = new SortLimitClause();
-        for (Sort sort : sorts) {
-            sortLimitClause.sorts.add(new Sort(sort.getField(), sort.getOrder()));
-        }
-        sortLimitClause.limit = limit;
-        sortLimitClause.offset = offset;
-        return sortLimitClause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

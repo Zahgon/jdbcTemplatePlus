@@ -1,10 +1,8 @@
 /**
  * @(#)LogicDeleteVisitor.java, 10月 24, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.plugins.logicdelete;
-
 
 import io.github.skycloud.fastdao.core.ast.SqlAst;
 import io.github.skycloud.fastdao.core.ast.conditions.AndConditionAst;
@@ -21,7 +19,6 @@ import io.github.skycloud.fastdao.core.ast.request.InsertRequestAst;
 import io.github.skycloud.fastdao.core.ast.request.QueryRequestAst;
 import io.github.skycloud.fastdao.core.ast.request.UpdateRequestAst;
 import io.github.skycloud.fastdao.core.ast.visitor.Visitor;
-
 import java.util.List;
 
 /**
@@ -45,30 +42,28 @@ public class LogicDeleteVisitor implements Visitor {
 
     @Override
     public void visit(QueryRequestAst request) {
-        visit((ConditionalRequest) request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(UpdateRequestAst request) {
-        visit((ConditionalRequest) request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(DeleteRequestAst request) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     // if a insertRequest d
     @Override
     public void visit(InsertRequestAst request) {
-        if (request.getUpdateFields().containsKey(logicDeleteColumn)) {
-            return;
-        }
-        request.addUpdateField(logicDeleteColumn, logicDeleteDefaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(SortLimitClause sortLimitClause) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visit(ConditionalRequest request) {
@@ -83,46 +78,37 @@ public class LogicDeleteVisitor implements Visitor {
     }
 
     private void addLogicDeleteCondition(ConditionalRequest request) {
-        Condition condition = Condition.and()
-                .and(request.getCondition())
-                .and(new EqualConditionAst(logicDeleteColumn, logicDeleteDefaultValue));
+        Condition condition = Condition.and().and(request.getCondition()).and(new EqualConditionAst(logicDeleteColumn, logicDeleteDefaultValue));
         request.setCondition(condition);
     }
 
     @Override
     public void visit(AndConditionAst condition) {
-        List<Condition> subConditions = condition.getSubConditions();
-        for (Condition subCondition : subConditions) {
-            ((SqlAst) subCondition).accept(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(OrConditionAst condition) {
-        List<Condition> subConditions = condition.getSubConditions();
-        for (Condition subCondition : subConditions) {
-            ((SqlAst) subCondition).accept(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(EqualConditionAst condition) {
-        hasLogicDeleteField |= logicDeleteColumn.equals(condition.getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(RangeConditionAst condition) {
-        hasLogicDeleteField |= logicDeleteColumn.equals(condition.getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(LikeConditionAst condition) {
-        hasLogicDeleteField |= logicDeleteColumn.equals(condition.getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(IsNullConditionAst condition) {
-        hasLogicDeleteField |= logicDeleteColumn.equals(condition.getField());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

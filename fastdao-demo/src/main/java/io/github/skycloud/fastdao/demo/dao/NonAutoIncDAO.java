@@ -1,7 +1,6 @@
 /**
  * @(#)NonAutoIncDAO.java, 10月 13, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.demo.dao;
 
@@ -22,6 +21,6 @@ public class NonAutoIncDAO extends BaseStorage<NonAutoIncModel, Long> {
 
     @Override
     protected NamedParameterJdbcOperations getJdbcTemplate() {
-        return db;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

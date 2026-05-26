@@ -1,10 +1,8 @@
 /**
  * @(#)ConditionalRequest.java, 10月 19, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
-
 
 import io.github.skycloud.fastdao.core.ast.conditions.Condition;
 import io.github.skycloud.fastdao.core.ast.conditions.bind.BindAndCondition;
@@ -27,9 +25,7 @@ public interface ConditionalRequest<T extends ConditionalRequest<T>> extends Req
      * @return
      */
     default BindAndCondition<T> beginAndCondition() {
-        BindAndConditionAst<T> condition = new BindAndConditionAst(this);
-        setCondition(condition);
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,9 +34,6 @@ public interface ConditionalRequest<T extends ConditionalRequest<T>> extends Req
      * @return
      */
     default BindOrCondition<T> beginOrCondition() {
-        BindOrConditionAst<T> condition = new BindOrConditionAst(this);
-        setCondition(condition);
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

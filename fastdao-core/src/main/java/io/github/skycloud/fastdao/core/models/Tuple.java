@@ -1,7 +1,6 @@
 /**
  * @(#)Tuple.java, 10月 26, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.models;
 
@@ -23,7 +22,7 @@ public class Tuple<K, V> implements Serializable {
      * @return key for this pair
      */
     public K getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +36,7 @@ public class Tuple<K, V> implements Serializable {
      * @return value for this pair
      */
     public V getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +60,7 @@ public class Tuple<K, V> implements Serializable {
      */
     @Override
     public String toString() {
-        return key + "=" + value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,12 +73,7 @@ public class Tuple<K, V> implements Serializable {
      */
     @Override
     public int hashCode() {
-        // name's hashCode is multiplied by an arbitrary prime number (13)
-        // in order to make sure there is a difference in the hashCode between
-        // these two parameters:
-        //  name: a  value: aa
-        //  name: aa value: a
-        return key.hashCode() * 13 + (value == null ? 0 : value.hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,19 +94,6 @@ public class Tuple<K, V> implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o instanceof Tuple) {
-            Tuple tuple = (Tuple) o;
-            if (key != null ? !key.equals(tuple.key) : tuple.key != null) {
-                return false;
-            }
-            if (value != null ? !value.equals(tuple.value) : tuple.value != null) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

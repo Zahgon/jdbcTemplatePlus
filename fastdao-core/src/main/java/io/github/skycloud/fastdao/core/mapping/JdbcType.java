@@ -1,7 +1,6 @@
 /**
  * @(#)JdbcType.java, 11月 06, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.mapping;
 
@@ -11,8 +10,8 @@ import java.util.Map;
 /**
  * this class is copied from mybatis
  */
-
 public enum JdbcType {
+
     ARRAY(2003),
     BIT(-7),
     TINYINT(-6),
@@ -62,17 +61,15 @@ public enum JdbcType {
     }
 
     public static JdbcType forCode(int code) {
-        return (JdbcType) codeLookup.get(code);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static {
         JdbcType[] var0 = values();
         int var1 = var0.length;
-
         for (int var2 = 0; var2 < var1; ++var2) {
             JdbcType type = var0[var2];
             codeLookup.put(type.TYPE_CODE, type);
         }
-
     }
 }

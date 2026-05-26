@@ -7,6 +7,6 @@ public class DoubleTypeHandler extends BaseTypeHandler<Double> {
 
     @Override
     public Double getNullableValue(ResultSet rs, String columnName) throws SQLException {
-        return rs.getDouble(columnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

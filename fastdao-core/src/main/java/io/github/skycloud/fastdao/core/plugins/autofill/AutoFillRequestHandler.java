@@ -21,7 +21,6 @@ import io.github.skycloud.fastdao.core.reflection.MetaClassUtil;
 import io.github.skycloud.fastdao.core.reflection.MetaField;
 import io.github.skycloud.fastdao.core.util.SingletonCache;
 import org.apache.commons.beanutils.ConvertUtils;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -37,24 +36,7 @@ public class AutoFillRequestHandler<T extends FieldUpdateRequest> implements Plu
 
     @Override
     public T handle(T pluggable, Class modelClass) {
-        Model model = cache.get(modelClass);
-        if (!model.match) {
-            return pluggable;
-        }
-        Map<String, AutoFillHandler> handlerMap;
-        if (pluggable instanceof UpdateRequest) {
-            handlerMap = model.updateHandlerMap;
-        } else if (pluggable instanceof InsertRequest) {
-            handlerMap = model.insertHandlerMap;
-        } else {
-            return pluggable;
-        }
-        handlerMap.forEach((fieldName, handler) -> {
-            if(pluggable.getUpdateFields().get(fieldName)==null) {
-                pluggable.addUpdateField(fieldName, handler.handle(pluggable));
-            }
-        });
-        return pluggable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Model checkAnnotation(Class modelClass) {
@@ -68,15 +50,13 @@ public class AutoFillRequestHandler<T extends FieldUpdateRequest> implements Plu
             for (Tuple<MetaField, AutoFillOnInsert> tuple : autoFillOnInsert) {
                 MetaField metaField = tuple.getKey();
                 AutoFillOnInsert annotation = tuple.getValue();
-                AutoFillHandler handler = annotation.handler() == UnknownAutoFillHandler.class ?
-                        createHandler(metaField, annotation.value()) : annotation.handler().newInstance();
+                AutoFillHandler handler = annotation.handler() == UnknownAutoFillHandler.class ? createHandler(metaField, annotation.value()) : annotation.handler().newInstance();
                 autoFillOnInsertMap.put(rowMapping.fieldName2ColumnName(tuple.getKey().getFieldName()), handler);
             }
             for (Tuple<MetaField, AutoFillOnUpdate> tuple : autoFillOnUpdate) {
                 MetaField metaField = tuple.getKey();
                 AutoFillOnUpdate annotation = tuple.getValue();
-                AutoFillHandler handler = annotation.handler() == UnknownAutoFillHandler.class ?
-                        createHandler(metaField, annotation.value()) : annotation.handler().newInstance();
+                AutoFillHandler handler = annotation.handler() == UnknownAutoFillHandler.class ? createHandler(metaField, annotation.value()) : annotation.handler().newInstance();
                 autoFillOnUpdateMap.put(rowMapping.fieldName2ColumnName(tuple.getKey().getFieldName()), handler);
             }
         } catch (Exception e) {
@@ -102,9 +82,10 @@ public class AutoFillRequestHandler<T extends FieldUpdateRequest> implements Plu
         }
         Object realValue = ConvertUtils.convert(value, field.getFieldType());
         return new AutoFillHandler() {
+
             @Override
             public Object handle(Request request) {
-                return realValue;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -123,7 +104,6 @@ public class AutoFillRequestHandler<T extends FieldUpdateRequest> implements Plu
         throw new RuntimeException("autoFill annotation exception");
     }
 
-
     private static class Model {
 
         private boolean match;
@@ -131,6 +111,5 @@ public class AutoFillRequestHandler<T extends FieldUpdateRequest> implements Plu
         private Map<String, AutoFillHandler> updateHandlerMap;
 
         private Map<String, AutoFillHandler> insertHandlerMap;
-
     }
 }

@@ -25,7 +25,6 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
-
 import java.util.List;
 import java.util.function.BiFunction;
 
@@ -35,50 +34,35 @@ import java.util.function.BiFunction;
 class JdbcTemplateSqlHelper {
 
     static int update(NamedParameterJdbcOperations db, UpdateRequest request, Class clazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.update(visitor.getSql(), source));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Tuple<Integer, Number> insert(NamedParameterJdbcOperations db, InsertRequest request, Class clazz) {
-        return sendRequest(request, clazz, (visitor, source) -> {
-            KeyHolder keyHolder = new GeneratedKeyHolder();
-            String primaryKeyColumn = RowMapping.of(clazz).getPrimaryKeyColumn().getColumnName();
-            // when contains column with CURRENT_TIMESTAMP as default value, keyHolder will contains CURRENT_TIMESTAMP value, so define primaryKey is needed
-            int count = db.update(visitor.getSql(), source, keyHolder, new String[]{primaryKeyColumn});
-            return new Tuple<>(count, keyHolder.getKey());
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> List<T> query(NamedParameterJdbcOperations db, QueryRequest request, Class<T> clazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.query(visitor.getSql(), source, RowMapperWrapper.of(clazz).getMapper(((QueryRequestAst) request).getSelectFields())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> T queryOne(NamedParameterJdbcOperations db, QueryRequest request, Class<T> clazz) {
-        List<T> result = sendRequest(request, clazz, (visitor, source) ->
-                db.query(visitor.getSql(), source, RowMapperWrapper.of(clazz).getMapper(((QueryRequestAst) request).getSelectFields())));
-        return CollectionUtils.isEmpty(result) ? null : result.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> List<T> querySingleField(NamedParameterJdbcOperations db, QueryRequest request, Class clazz, Class<T> fieldClazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.queryForList(visitor.getSql(), source, fieldClazz));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> List<QueryResult<T>> selectAdvance(NamedParameterJdbcOperations db, QueryRequest request, Class<T> clazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.query(visitor.getSql(), source, RowMapperWrapper.of(clazz).getMapperAdvance(((QueryRequestAst) request).getSelectFields())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> int count(NamedParameterJdbcOperations db, CountRequest request, Class<T> clazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.queryForObject(visitor.getSql(), source, Integer.class));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int delete(NamedParameterJdbcOperations db, DeleteRequest request, Class clazz) {
-        return sendRequest(request, clazz, (visitor, source) ->
-                db.update(visitor.getSql(), source));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T sendRequest(Request request, Class clazz, BiFunction<SqlVisitor, SqlParameterSource, T> execute) {
@@ -99,7 +83,6 @@ class JdbcTemplateSqlHelper {
         }
         SqlParameterSource sqlParameterSource = new MapSqlParameterSource(parser.getParamMap());
         return execute.apply(visitor, sqlParameterSource);
-
     }
 
     private static String getTableName(Class clazz) {

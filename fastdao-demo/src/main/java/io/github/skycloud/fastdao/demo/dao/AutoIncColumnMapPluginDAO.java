@@ -1,7 +1,6 @@
 /**
  * @(#)AutoIncColumnMapPluginTest.java, 10月 16, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.demo.dao;
 
@@ -22,6 +21,6 @@ public class AutoIncColumnMapPluginDAO extends BaseStorage<AutoIncPluginTestMode
 
     @Override
     protected NamedParameterJdbcOperations getJdbcTemplate() {
-        return db;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

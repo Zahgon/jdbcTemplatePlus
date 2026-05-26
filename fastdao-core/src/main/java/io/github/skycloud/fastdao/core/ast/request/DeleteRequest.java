@@ -1,10 +1,8 @@
 /**
  * @(#)IDeleteRequest.java, 10月 20, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
-
 
 import io.github.skycloud.fastdao.core.ast.enums.OrderEnum;
 import io.github.skycloud.fastdao.core.models.Column;
@@ -15,7 +13,7 @@ import io.github.skycloud.fastdao.core.models.Column;
 public interface DeleteRequest extends Sortable<DeleteRequest>, ConditionalRequest<DeleteRequest> {
 
     static DeleteRequest newInstance() {
-        return new DeleteRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,5 +39,4 @@ public interface DeleteRequest extends Sortable<DeleteRequest>, ConditionalReque
      */
     @Override
     DeleteRequest addSort(String field, OrderEnum order);
-
 }

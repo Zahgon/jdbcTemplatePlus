@@ -1,13 +1,11 @@
 /**
  * @(#)Request.java, 10月 12, 2019.
  * <p>
- *
  */
 package io.github.skycloud.fastdao.core.ast.request;
 
 import io.github.skycloud.fastdao.core.exceptions.IllegalConditionException;
 import io.github.skycloud.fastdao.core.plugins.Pluggable;
-
 import java.util.function.Function;
 
 /**
@@ -27,22 +25,22 @@ public interface Request extends Pluggable {
     boolean isReuse();
 
     static UpdateRequest updateRequest() {
-        return new UpdateRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static DeleteRequest deleteRequest() {
-        return new DeleteRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static InsertRequest insertRequest() {
-        return new InsertRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CountRequest countRequest() {
-        return new CountRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static QueryRequest queryRequest() {
-        return new QueryRequestAst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
